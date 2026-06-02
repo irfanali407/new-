@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@theme {
+  --color-dark-black: #000000;
+  --color-dark-slate: #0f172a;
+  --color-gold: #d4af37;
+  --color-gold-light: #ffd700;
+  
+  --font-cinzel: "Cinzel", serif;
+  --font-inter: "Inter", sans-serif;
+  
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+}
+
+@layer base {
+  html, body {
+    @apply bg-dark-slate text-white m-0 p-0 overflow-x-hidden font-inter;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-cinzel;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl shadow-xl;
+}
+
+.gold-gradient-text {
+  @apply bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent;
+}
